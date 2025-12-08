@@ -6,6 +6,12 @@ public class Ticket
     public DateTime Fecha { get; private set; }
     public double TotalGeneral { get; private set; }
 
+    public Ticket(List<LineaVenta> lineasVenta, DateTime fecha)
+    {
+        LineaVenta = lineasVenta;
+        Fecha = fecha;
+    }
+
     public void AgregarProducto(LineaVenta item)
     {
         LineaVenta.Add(item);
@@ -23,14 +29,14 @@ public class Ticket
 
     public void ImprimirTicket()
     {
-        Console.WriteLine("--------------------------------");
-        Console.WriteLine($"| {"Producto", -15}| {"Cantidad", 0} | {"Precio", 10} |");
+        Console.WriteLine("----------------------------------------------------------");
+        Console.WriteLine($"| {"Producto", -40}| {"Cantidad", 10} | {"Precio", 15} |");
         foreach (var item in LineaVenta)
         {
-            item.ToString();
+            Console.WriteLine($"| {item.ToString()} |");
         }
-        Console.WriteLine("--------------------------------");
-        Console.WriteLine($"Total general:{TotalGeneral}");
+        Console.WriteLine("---------------------------------------------------------");
+        Console.WriteLine($"Total general:{CalcularTotal()}");
         
     }
 }
