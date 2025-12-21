@@ -4,21 +4,21 @@ public class Producto
 {
     public int Id { get; private set; }
     public string Nombre { get; private set; }
-    public double PrecioUnitario { get; private set; }
+    public decimal PrecioUnitario { get; private set; }
     public TipoMedida TipoMedida { get; private set; }
-    
-    
 
-    public Producto(int id, string nombre, double precioUnitario, TipoMedida tipoMedida)
+    private protected double Iva = 1.21;
+
+    public Producto(int id, string nombre, decimal precioUnitario, TipoMedida tipoMedida)
     {
         Id = id;
-        Nombre = nombre;
+        Nombre = nombre.ToLower();
         PrecioUnitario = precioUnitario;
         TipoMedida = tipoMedida;
     }
 
     public override string ToString()
     {
-        return $"{Id} - {Nombre} ({PrecioUnitario:c}/{TipoMedida} IVA no incluido)";
+        return $"{Id} - {Nombre} ({PrecioUnitario*(decimal)Iva:c}/{TipoMedida})";
     }
 }

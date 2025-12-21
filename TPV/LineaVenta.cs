@@ -3,15 +3,15 @@ namespace TPV;
 public class LineaVenta
 {
     public Producto Producto { get; private set; }
-    public double Cantidad { get; private set; }
-    public double Subtotal { get; private set; }
-    public const double IVA = 1.21;
+    public decimal Cantidad { get; private set; }
+    public decimal Subtotal { get; private set; }
+    public const double Iva = 1.21;
 
-    public LineaVenta(Producto producto, double cantidad)
+    public LineaVenta(Producto producto, decimal cantidad)
     {
         Producto = producto;
         Cantidad = cantidad;
-        Subtotal = (Producto.PrecioUnitario * Cantidad) * IVA;
+        Subtotal = Producto.PrecioUnitario * Cantidad * (decimal)Iva;
     }
 
     public override string ToString()
