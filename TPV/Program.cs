@@ -12,16 +12,16 @@ class Program
 
         Ticket ticket = new Ticket(lineasVenta, DateTime.Now);
         
-        Producto platano = new Producto(id++, "Plátano", (decimal)1.95, TipoMedida.Kilo);
-        Producto manzana = new Producto(id++, "Manzana", (decimal)1.86, TipoMedida.Kilo);
-        Producto melocoton = new Producto(id++, "Melocoton", (decimal)2.35, TipoMedida.Kilo);
-        Producto pera = new Producto(id++, "Pera", (decimal)1.51, TipoMedida.Kilo);
-        Producto fresa = new Producto(id++, "Fresa", (decimal)1.95, TipoMedida.Kilo);
-        Producto mango = new Producto(id++, "Mango", (decimal)3.25, TipoMedida.Kilo);
-        Producto mandarina = new Producto(id++, "Mandarina", (decimal)1.03, TipoMedida.Kilo);
-        Producto cereza = new Producto(id++, "Cereza", (decimal)1.45, TipoMedida.Kilo);
-        Producto naranja = new Producto(id++,  "Naranja", (decimal)1.78, TipoMedida.Kilo);
-        Producto bolsa = new Producto(id,  "Bolsa", (decimal)0.10, TipoMedida.Unidad);
+        Producto platano = new Producto(id++, "Plátano", (decimal)1.95, TipoMedida.Kilo, 20);
+        Producto manzana = new Producto(id++, "Manzana", (decimal)1.86, TipoMedida.Kilo, 18);
+        Producto melocoton = new Producto(id++, "Melocoton", (decimal)2.35, TipoMedida.Kilo, 25);
+        Producto pera = new Producto(id++, "Pera", (decimal)1.51, TipoMedida.Kilo, 15);
+        Producto fresa = new Producto(id++, "Fresa", (decimal)1.95, TipoMedida.Kilo, 20);
+        Producto mango = new Producto(id++, "Mango", (decimal)3.25, TipoMedida.Kilo, 10);
+        Producto mandarina = new Producto(id++, "Mandarina", (decimal)1.03, TipoMedida.Kilo, 30);
+        Producto cereza = new Producto(id++, "Cereza", (decimal)1.45, TipoMedida.Kilo, 23);
+        Producto naranja = new Producto(id++,  "Naranja", (decimal)1.78, TipoMedida.Kilo, 30);
+        Producto bolsa = new Producto(id,  "Bolsa", (decimal)0.10, TipoMedida.Unidad, 200);
         
         productos.Add(platano);
         productos.Add(manzana);
@@ -62,9 +62,18 @@ class Program
                         if (productoBuscado != null)
                         {
                             decimal cantidad = PreguntarCantidad();
-                            LineaVenta nuevaLinea = new LineaVenta(productoBuscado, cantidad);
-                            ticket.AñadirLineaVenta(nuevaLinea);
-                            Console.WriteLine("\n Se ha añadido el producto correctamente.");
+                            if (cantidad <= productoBuscado.Stock)
+                            {
+                                productoBuscado.ActualizarStock(cantidad);
+                                LineaVenta nuevaLinea = new LineaVenta(productoBuscado, cantidad);
+                                ticket.AñadirLineaVenta(nuevaLinea);
+                                Console.WriteLine("\n Se ha añadido el producto correctamente.");
+                            }
+                            else
+                            {
+                                Console.WriteLine("¡No tenemos suficiente stock!");
+                            }
+                            
                         }
                         else
                         {

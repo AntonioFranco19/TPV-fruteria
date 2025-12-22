@@ -26,6 +26,11 @@ public class Ticket
 
     private void CalcularTotal()
     {
+        if (_totalGeneral > 0)
+        {
+            _totalGeneral = 0;
+        }
+        
         foreach (var item in LineaVenta)
         {
             _totalGeneral += item.Subtotal;
@@ -35,10 +40,9 @@ public class Ticket
 
     public void ImprimirTicket()
     {
-        if (_totalGeneral == 0)
-        {
-            CalcularTotal();
-        }
+        
+        CalcularTotal();
+        
         Console.WriteLine("--------------------------------------------------------------------------------------------------");
         Console.WriteLine($"Fecha: {Fecha}");
         Console.WriteLine("--------------------------------------------------------------------------------------------------");
@@ -57,10 +61,8 @@ public class Ticket
 
     public void CobrarTicket()
     {
-        if (_totalGeneral == 0)
-        {
-            CalcularTotal();
-        }
+        
+        CalcularTotal();
         
         Console.WriteLine($"El total del su compra es: {_totalGeneral:C}");
         decimal dinero = PreguntarDinero();
@@ -74,7 +76,7 @@ public class Ticket
     {
         decimal deuda = dinero - total;
 
-        while(deuda != 0)
+        while(deuda > 0)
         {
             if (deuda >= 50)
             {
@@ -100,10 +102,65 @@ public class Ticket
                 Console.WriteLine(" billete de 5€,");
             }
 
-            if (deuda < 5)
+            if (deuda < 5 && deuda >= 2 )
             {
-                Console.WriteLine($" {Math.Round(deuda, 2):C} en monedas.");
-                deuda = 0;
+                deuda -= 2;
+                Console.WriteLine($" moneda de 2€, ");
+            }
+            if (deuda < 2 && deuda >= 1)
+            {
+                deuda -= 1;
+                Console.WriteLine(" mondea de 1€, ");
+            }
+
+            if (deuda < 1)
+            {
+                int cents = (int)(Math.Round(deuda, 2) * 100);
+                while (cents > 0)
+                {
+
+                    if (cents >= 50)
+                    {
+                        cents -= 50;
+                        Console.WriteLine(" moneda de 50 cents, ");
+                    }
+
+                    if (cents < 50 && cents >= 20)
+                    {
+                        cents -= 20;
+                        Console.WriteLine(" moneda de 20 cents, ");
+                    }
+
+                    if (cents < 20 && cents >= 10)
+                    {
+                        cents -= 10;
+                        Console.WriteLine(" moneda de 10 cents, ");
+                    }
+
+                    if (cents < 10 && cents >= 5)
+                    {
+                        cents -= 5;
+                        Console.WriteLine(" moneda de 5 cents, ");
+                    }
+
+                    if (cents < 5 && cents >= 2)
+                    {
+                        cents -= 2;
+                        Console.WriteLine(" moneda de 2 cents, ");
+                    }
+
+                    if (cents < 2 && cents >= 1)
+                    {
+                        cents -= 1;
+                        Console.WriteLine(" moneda de 1 cents, ");
+                    }
+
+                    if (cents == 0)
+                    {
+                        deuda = 0;
+                        break;
+                    }
+                }
             }
         }
     }
