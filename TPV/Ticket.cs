@@ -24,14 +24,13 @@ public class Ticket
         throw new Exception("No se ha podido añadir el producto al ticket.");
     }
 
-    private decimal CalcularTotal()
+    private void CalcularTotal()
     {
         foreach (var item in LineaVenta)
         {
             _totalGeneral += item.Subtotal;
         }
-
-        return _totalGeneral;
+        
     }
 
     public void ImprimirTicket()
@@ -40,15 +39,19 @@ public class Ticket
         {
             CalcularTotal();
         }
-        Console.WriteLine("----------------------------------------------------------");
+        Console.WriteLine("--------------------------------------------------------------------------------------------------");
         Console.WriteLine($"Fecha: {Fecha}");
-        Console.WriteLine($"| {"Producto", -40} | {"Tipo de unidad", 10} | {"Cantidad", 10} | {"Precio", 15} |");
+        Console.WriteLine("--------------------------------------------------------------------------------------------------");
+
+        Console.WriteLine($"| {"Producto", -40} | {"Tipo de unidad", 15} | {"Cantidad", 15} | {"Precio", 15} |");
         foreach (var item in LineaVenta)
         {
             Console.WriteLine($"| {item} |");
         }
-        Console.WriteLine("---------------------------------------------------------");
+        Console.WriteLine("--------------------------------------------------------------------------------------------------");
         Console.WriteLine($"Total general:{_totalGeneral:C}");
+        Console.WriteLine("--------------------------------------------------------------------------------------------------");
+
         
     }
 
@@ -60,36 +63,23 @@ public class Ticket
         }
         
         Console.WriteLine($"El total del su compra es: {_totalGeneral:C}");
-        Console.WriteLine("¡No tenemos tarjetero!, ¿Con qué billete va a pagar?");
-        string? billete = Console.ReadLine();
-
-        bool billeteValido = int.TryParse(billete, out int billeteInt);
-        
-        if (!billeteValido)
-        {
-            throw new Exception("Debe ingresar un caracter válido.");
-        }
-
-        if (billeteInt < _totalGeneral)
-        {
-            throw new Exception("¡No tienes suficiente dinero!");
-        }
+        decimal dinero = PreguntarDinero();
         
         Console.WriteLine("Genial! Aquí tiene su cambio:");
-        CalcularCambio(billeteInt, _totalGeneral);
+        CalcularCambio(dinero, _totalGeneral);
         
     }
 
-    private void CalcularCambio(int billete,decimal total)
+    private void CalcularCambio(decimal dinero, decimal total)
     {
-        decimal deuda = billete - total;
+        decimal deuda = dinero - total;
 
         while(deuda != 0)
         {
             if (deuda >= 50)
             {
                 deuda -= 50;
-                Console.WriteLine("billete de 50€,");
+                Console.WriteLine(" billete de 50€,");
             }
 
             if (deuda < 50 && deuda >= 20)
@@ -112,9 +102,29 @@ public class Ticket
 
             if (deuda < 5)
             {
-                Console.WriteLine($" {Math.Round(deuda, 2)}€ en monedas.");
+                Console.WriteLine($" {Math.Round(deuda, 2):C} en monedas.");
                 deuda = 0;
             }
         }
+    }
+
+    public decimal PreguntarDinero()
+    {
+        Console.WriteLine("¡No tenemos tarjetero!, ¿Cuánto dinero me da para pagar?");
+        string? dinero = Console.ReadLine();
+
+        bool dineroValido = decimal.TryParse(dinero, out decimal dineroDec);
+        
+        if (!dineroValido)
+        {
+            throw new Exception("Debe ingresar un caracter válido.");
+        }
+
+        if (dineroDec < _totalGeneral)
+        {
+            throw new Exception("¡No tienes suficiente dinero!");
+        }
+
+        return dineroDec;
     }
 }

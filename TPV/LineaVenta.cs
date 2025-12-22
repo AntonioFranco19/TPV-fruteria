@@ -16,7 +16,7 @@ public class LineaVenta
 
     public override string ToString()
     {
-        return $"{Producto, -15} | {Cantidad, 0} | {Subtotal, 10}";
+        return $"{Producto, -40} | {Producto.TipoMedida, 15} | {Cantidad, 15} | {Subtotal, 15}";
     }
 }
 

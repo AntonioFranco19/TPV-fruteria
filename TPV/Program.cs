@@ -38,7 +38,7 @@ class Program
         Console.WriteLine("Jose Antonio Collado López");
         Console.WriteLine("Antonio Franco Cegarra");
         Console.WriteLine("============================================");
-        
+        Console.WriteLine("\n Bienvenido a la TPV de nuestra frutería.");
         
         string? input;
 
@@ -83,7 +83,15 @@ class Program
                     break;
                 
                 case "4":
-                    ticket.CobrarTicket();
+                    try
+                    {
+                        ticket.CobrarTicket();
+                    }
+                    catch (Exception e)
+                    {
+                        Console.WriteLine(e.Message);
+                    }
+
                     break;
                 case "exit":
                     break;
@@ -103,7 +111,6 @@ class Program
 
     public static void Menu()
     {
-        Console.WriteLine("\n Bienvenido a la TPV de nuestra frutería.");
         Console.WriteLine("\n Se disponen las siguientes opciones, pulse el número para realizarlas.");
         Console.WriteLine("\n ====== M E N Ú ======");
         Console.WriteLine("1. Visualizar todos los productos de la tienda.");
