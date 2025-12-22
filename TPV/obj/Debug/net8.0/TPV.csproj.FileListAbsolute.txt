@@ -1,0 +1,15 @@
+C:\Users\afran\RiderProjects\TPV\TPV\bin\Debug\net8.0\TPV.exe
+C:\Users\afran\RiderProjects\TPV\TPV\bin\Debug\net8.0\TPV.deps.json
+C:\Users\afran\RiderProjects\TPV\TPV\bin\Debug\net8.0\TPV.runtimeconfig.json
+C:\Users\afran\RiderProjects\TPV\TPV\bin\Debug\net8.0\TPV.dll
+C:\Users\afran\RiderProjects\TPV\TPV\bin\Debug\net8.0\TPV.pdb
+C:\Users\afran\RiderProjects\TPV\TPV\obj\Debug\net8.0\TPV.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\afran\RiderProjects\TPV\TPV\obj\Debug\net8.0\TPV.AssemblyInfoInputs.cache
+C:\Users\afran\RiderProjects\TPV\TPV\obj\Debug\net8.0\TPV.AssemblyInfo.cs
+C:\Users\afran\RiderProjects\TPV\TPV\obj\Debug\net8.0\TPV.csproj.CoreCompileInputs.cache
+C:\Users\afran\RiderProjects\TPV\TPV\obj\Debug\net8.0\TPV.sourcelink.json
+C:\Users\afran\RiderProjects\TPV\TPV\obj\Debug\net8.0\TPV.dll
+C:\Users\afran\RiderProjects\TPV\TPV\obj\Debug\net8.0\refint\TPV.dll
+C:\Users\afran\RiderProjects\TPV\TPV\obj\Debug\net8.0\TPV.pdb
+C:\Users\afran\RiderProjects\TPV\TPV\obj\Debug\net8.0\TPV.genruntimeconfig.cache
+C:\Users\afran\RiderProjects\TPV\TPV\obj\Debug\net8.0\ref\TPV.dll
