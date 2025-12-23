@@ -21,7 +21,7 @@ public class Producto
 
     public override string ToString()
     {
-        return $"{Id} - {Nombre} ({PrecioUnitario*(decimal)Iva:c}/{TipoMedida}) stock: {Stock}";
+        return $"{Id} - {Nombre} ({PrecioUnitario*(decimal)Iva:c}/{TipoMedida})";
     }
 
     public void ActualizarStock(decimal cantidad)

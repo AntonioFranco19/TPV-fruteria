@@ -51,13 +51,14 @@ class Program
                 case "1":
                     foreach (Producto producto in productos)
                     {
-                        Console.WriteLine(producto.ToString());
+                        Console.WriteLine($"{producto} - Stock: {producto.Stock}");
                     }
 
                     break;
                 case "2":
                     try
                     {
+                        Console.WriteLine("\n¡Sólo estas navidades! Tenemos descuentos del 10% si compra más de 5 kg de un tipo de producto.");
                         Producto? productoBuscado = PreguntarProducto(productos);
                         if (productoBuscado != null)
                         {

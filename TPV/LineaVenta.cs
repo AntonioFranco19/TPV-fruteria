@@ -18,5 +18,10 @@ public class LineaVenta
     {
         return $"{Producto, -40} | {Producto.TipoMedida, 15} | {Cantidad, 15} | {Subtotal, 15}";
     }
+
+    public void AplicarDescuento()
+    {
+        Subtotal *= (decimal)0.9;
+    }
 }
 

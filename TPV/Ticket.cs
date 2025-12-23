@@ -17,6 +17,11 @@ public class Ticket
     {
         if (item != null)
         {
+            if (item.Cantidad >= 5)
+            {
+                Console.WriteLine($"Se ha aplicado un descuento del 10% en {item.Producto.Nombre}.");
+                item.AplicarDescuento();
+            }
             LineaVenta.Add(item);
             return;
         }
@@ -69,6 +74,9 @@ public class Ticket
         
         Console.WriteLine("Genial! Aquí tiene su cambio:");
         CalcularCambio(dinero, _totalGeneral);
+        
+        Console.WriteLine("¡Que tenga un buen día!");
+        LimpiarTicket();
         
     }
 
@@ -183,5 +191,13 @@ public class Ticket
         }
 
         return dineroDec;
+    }
+
+    public void LimpiarTicket()
+    {
+        foreach (var linea in LineaVenta.ToList())
+        {
+            LineaVenta.Remove(linea);
+        }
     }
 }
